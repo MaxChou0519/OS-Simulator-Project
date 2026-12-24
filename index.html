@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operating System Lab｜OS 互動模擬器</title>
+  <link rel="stylesheet" href="assets/common.css">
+  <style>
+    .hero { text-align: center; padding: 48px 20px 24px; }
+    .hero h1 { font-size: 34px; margin: 0 0 6px; letter-spacing: .5px; }
+    .hero p { color: var(--muted); margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .task {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 22px; display: flex; flex-direction: column; gap: 6px;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .task:hover { transform: translateY(-3px); box-shadow: 0 8px 22px #1d22331a; }
+    .task .no { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 1px; }
+    .task h2 { margin: 0; font-size: 21px; }
+    .task .zh { color: var(--muted); margin: 0 0 6px; }
+    .task ul { margin: 0 0 14px; padding-left: 20px; font-size: 14px; color: var(--muted); }
+    .task a.enter {
+      margin-top: auto; text-align: center; text-decoration: none; color: #fff;
+      background: var(--accent); border-radius: 8px; padding: 9px;
+    }
+    .icon { font-size: 30px; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>Operating System Lab</h1>
+    <p>創意作業系統互動模擬器：CPU 排程 · 程序同步 · 頁面置換</p>
+  </div>
+  <main>
+    <div class="grid">
+      <div class="task">
+        <div class="icon">🗓️</div>
+        <div class="no">TASK 1</div>
+        <h2>CPU Scheduling</h2>
+        <p class="zh">CPU 排程</p>
+        <ul>
+          <li>FCFS、SJF（非搶先）、RR</li>
+          <li>Gantt Chart 逐步播放、Ready Queue 動態顯示</li>
+          <li>三種演算法一鍵比較</li>
+        </ul>
+        <a class="enter" href="task1/index.html">進入模擬器 →</a>
+      </div>
+      <div class="task">
+        <div class="icon">🔒</div>
+        <div class="no">TASK 2</div>
+        <h2>Synchronization</h2>
+        <p class="zh">程序同步</p>
+        <ul>
+          <li>手動選擇 Thread 執行 LOAD／ADD／STORE</li>
+          <li>無鎖 vs. Mutex 模式、鎖持有者與等待佇列</li>
+          <li>自動偵測並標示 Lost Update</li>
+        </ul>
+        <a class="enter" href="task2/index.html">進入模擬器 →</a>
+      </div>
+      <div class="task">
+        <div class="icon">📄</div>
+        <div class="no">TASK 3</div>
+        <h2>Page Replacement</h2>
+        <p class="zh">頁面置換</p>
+        <ul>
+          <li>FIFO、LRU，加上 Clock 與 OPT</li>
+          <li>逐步播放並說明每次置換的原因</li>
+          <li>Frame 數量比較表，觀察 Belady 異常</li>
+        </ul>
+        <a class="enter" href="task3/index.html">進入模擬器 →</a>
+      </div>
+    </div>
+  </main>
+  <footer>作業系統 彈性學習專題 · OS Simulator Development</footer>
+</body>
+</html>
