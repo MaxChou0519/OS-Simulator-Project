@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 3｜Page Replacement</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="home" href="../index.html">← 返回首頁</a>
+    <h1>Task 3｜Page Replacement</h1>
+    <span class="sub">頁面置換模擬器</span>
+  </header>
+  <main>
+    <section class="card">
+      <h2>① 輸入</h2>
+      <div class="row">
+        <label style="flex:1;min-width:260px">Reference String（以逗號或空白分隔）
+          <input type="text" id="refs" style="width:100%" value="7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1">
+        </label>
+        <label>Frame 數量 <input type="number" id="frames" min="1" max="10" step="1" value="3"></label>
+        <label>演算法
+          <select id="algo">
+            <option value="FIFO">FIFO</option>
+            <option value="LRU">LRU</option>
+            <option value="CLOCK">Clock（Second Chance）</option>
+            <option value="OPT">OPT（理論最佳）</option>
+          </select>
+        </label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="runBtn">執行模擬</button>
+        <button class="ghost" id="compareBtn">⚖ 比較所有演算法</button>
+        <span class="muted" style="font-size:13px">範例：</span>
+        <button class="ghost small" id="ex1">FIFO ≠ LRU</button>
+        <button class="ghost small" id="ex2">課本經典</button>
+        <button class="ghost small" id="ex3">Belady 異常</button>
+        <button class="ghost small" id="exRand">🎲 隨機</button>
+      </div>
+      <p class="hint" id="algoHint"></p>
+      <div id="error" class="msg bad hidden"></div>
+    </section>
+
+    <section class="card hidden" id="resultCard">
+      <h2 id="resultTitle">② 每次存取後的 Frame 內容</h2>
+      <div class="stats">
+        <div class="stat"><div class="state-label">存取次數</div><div id="sTotal" class="num">0</div></div>
+        <div class="stat hit"><div class="state-label">Page Hit</div><div id="sHit" class="num">0</div></div>
+        <div class="stat fault"><div class="state-label">Page Fault</div><div id="sFault" class="num">0</div></div>
+        <div class="stat"><div class="state-label">Hit Ratio</div><div id="sRatio" class="num">0%</div></div>
+      </div>
+      <div class="row player">
+        <button class="ghost" id="first" title="回到開頭">|◀</button>
+        <button class="ghost" id="prev" title="上一步">◀</button>
+        <button id="playBtn">▶ 播放</button>
+        <button class="ghost" id="next" title="下一步">▶</button>
+        <button class="ghost" id="last" title="跳到結尾">▶|</button>
+        <span class="mono" id="stepLabel"></span>
+      </div>
+      <div id="reason" class="msg info"></div>
+      <div class="table-scroll"><table id="frameTable" class="frame-table"></table></div>
+      <p class="hint">
+        <span class="lg fault"></span> 本次 Page Fault 載入的頁面
+        <span class="lg hit"></span> 本次 Page Hit 的頁面
+        <span id="clockLegend" class="hidden">· 右下角小字為 reference bit，<b>▸</b> 為 Clock 指針下一次的位置</span>
+      </p>
+    </section>
+
+    <section class="card hidden" id="compareCard">
+      <h2>⚖ 演算法比較</h2>
+      <div id="compareBox"></div>
+    </section>
+  </main>
+  <footer>Task 3 · Page Replacement · <a href="../index.html">回首頁</a></footer>
+  <script src="paging.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
