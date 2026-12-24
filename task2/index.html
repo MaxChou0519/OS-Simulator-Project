@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 2｜Process Synchronization</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="home" href="../index.html">← 返回首頁</a>
+    <h1>Task 2｜Process Synchronization</h1>
+    <span class="sub">程序同步模擬器</span>
+  </header>
+  <main>
+    <section class="card">
+      <h2>概念</h2>
+      <p class="theory">
+        每個 Thread 都要執行一次 <b class="mono">counter++</b>。這行程式在 CPU 上其實是三個指令：
+        <b class="mono">LOAD</b>（把 counter 讀進自己的暫存器）、<b class="mono">ADD</b>（暫存器加 1）、<b class="mono">STORE</b>（寫回 counter）。
+        如果兩個 Thread 的指令交錯執行，就可能互相覆蓋，造成 <b>Lost Update</b>。
+        Mutex 讓同一時間只有一個 Thread 能進入臨界區（Critical Section）。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>① 設定</h2>
+      <div class="row">
+        <label class="radio"><input type="radio" name="mode" value="none" checked> 無鎖模式</label>
+        <label class="radio"><input type="radio" name="mode" value="mutex"> Mutex 模式</label>
+        <label>Thread 數量
+          <select id="threadCount"><option value="2" selected>2</option><option value="3">3</option></select>
+        </label>
+        <label>counter 初值 <input type="number" id="initVal" value="0" step="1"></label>
+        <button id="resetBtn">重設</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="ghost" id="demoLost">▶ 示範：重現 Lost Update</button>
+        <button class="ghost" id="demoMutex">▶ 示範：同樣順序加上 Mutex</button>
+        <button class="ghost" id="demoRandom">🎲 隨機交錯執行</button>
+        <button class="ghost hidden" id="stopDemo">⏹ 停止示範</button>
+      </div>
+      <p class="hint">手動操作：點各 Thread 卡片上的按鈕，自己決定下一個指令由誰執行。</p>
+    </section>
+
+    <section class="card">
+      <h2>② 共享記憶體</h2>
+      <div class="shared">
+        <div class="counter-box">
+          <div class="state-label">共享變數 counter</div>
+          <div id="counter" class="counter mono">0</div>
+          <div id="expected" class="hint"></div>
+        </div>
+        <div class="lock-box" id="lockBox">
+          <div class="state-label">Mutex</div>
+          <div id="lockState" class="lock-state"></div>
+          <div class="state-label" style="margin-top:8px">等待佇列</div>
+          <div id="waitQueue"></div>
+        </div>
+      </div>
+      <div id="resultMsg" class="msg hidden"></div>
+    </section>
+
+    <section class="card">
+      <h2>③ Threads</h2>
+      <div id="threads" class="threads"></div>
+    </section>
+
+    <section class="card">
+      <h2>④ 執行紀錄</h2>
+      <div class="table-scroll"><table id="logTable"></table></div>
+    </section>
+  </main>
+  <footer>Task 2 · Process Synchronization · <a href="../index.html">回首頁</a></footer>
+  <script src="sync.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
