@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 1｜CPU Scheduling</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="home" href="../index.html">← 返回首頁</a>
+    <h1>Task 1｜CPU Scheduling</h1>
+    <span class="sub">CPU 排程模擬器</span>
+  </header>
+  <main>
+    <section class="card">
+      <h2>① 輸入程序</h2>
+      <table id="procTable">
+        <thead><tr><th>Process</th><th>Arrival Time</th><th>Burst Time</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="row" style="margin-top:10px">
+        <button class="ghost" id="addBtn">＋ 新增程序</button>
+        <button class="ghost" id="preset1">範例 1：課本經典</button>
+        <button class="ghost" id="preset2">範例 2：含 CPU 閒置</button>
+        <button class="ghost" id="randomBtn">🎲 隨機產生</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>② 選擇演算法</h2>
+      <div class="row">
+        <label>演算法
+          <select id="algo">
+            <option value="FCFS">FCFS 先到先服務</option>
+            <option value="SJF">SJF 最短工作優先（非搶先）</option>
+            <option value="RR">RR 輪轉法</option>
+          </select>
+        </label>
+        <label id="qWrap">Time Quantum <input type="number" id="quantum" min="1" step="1" value="4"></label>
+        <button id="runBtn">執行排程</button>
+        <button class="ghost" id="compareBtn">⚖ 比較三種演算法</button>
+      </div>
+      <p class="hint" id="algoHint"></p>
+      <div id="error" class="msg bad hidden"></div>
+    </section>
+
+    <section class="card hidden" id="resultCard">
+      <h2 id="resultTitle">③ Gantt Chart</h2>
+      <div class="gantt-wrap">
+        <div id="gantt" class="gantt"></div>
+        <div id="cursor" class="cursor"></div>
+        <div id="ticks" class="ticks"></div>
+      </div>
+      <div class="row player">
+        <button class="ghost" id="stepBack" title="上一個時間單位">◀</button>
+        <button id="playBtn">▶ 播放</button>
+        <button class="ghost" id="stepFwd" title="下一個時間單位">▶|</button>
+        <input type="range" id="timeSlider" min="0" value="0" step="1">
+        <span class="mono" id="timeLabel">t = 0</span>
+        <label>速度
+          <select id="speed"><option value="900">慢</option><option value="500" selected>中</option><option value="200">快</option></select>
+        </label>
+      </div>
+      <div class="state-grid">
+        <div class="state">
+          <div class="state-label">CPU 正在執行</div>
+          <div id="cpuBox" class="cpu-box">—</div>
+        </div>
+        <div class="state">
+          <div class="state-label">Ready Queue（前 → 後）</div>
+          <div id="readyQueue" class="queue"></div>
+        </div>
+        <div class="state">
+          <div class="state-label">已完成</div>
+          <div id="doneList" class="queue"></div>
+        </div>
+      </div>
+      <div id="eventText" class="msg info"></div>
+    </section>
+
+    <section class="card hidden" id="tableCard">
+      <h2>④ 計算結果</h2>
+      <div class="table-scroll"><table id="resultTable"></table></div>
+      <p class="hint">Turnaround Time = Completion − Arrival；Waiting Time = Turnaround − Burst</p>
+    </section>
+
+    <section class="card hidden" id="compareCard">
+      <h2>⚖ 三種演算法比較（同一組輸入）</h2>
+      <div id="compareBox"></div>
+    </section>
+  </main>
+  <footer>Task 1 · CPU Scheduling · <a href="../index.html">回首頁</a></footer>
+  <script src="scheduler.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
