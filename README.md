@@ -1,7 +1,6 @@
 # OS 創意作業系統互動模擬器
 
-> 🔗 **GitHub Pages：<https://你的GitHub帳號.github.io/OS-Simulator-Project/>**
-> （上線後請把網址換成你自己的）
+> 🔗 **GitHub Pages：<https://maxchou0519.github.io/OS-Simulator-Project/>**
 
 作業系統彈性學習專題。本專案用純 HTML / CSS / JavaScript 實作三個互動式模擬器，不需要安裝任何套件，打開網頁就能操作：
 
